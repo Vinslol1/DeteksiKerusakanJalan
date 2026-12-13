@@ -1,10 +1,11 @@
 # Mengubah weights/best.pt (YOLO11s) menjadi best.onnx lalu menaruhnya di GitHub Release v1.0.
-# Berjalan otomatis setiap kali weights/best.pt diunggah/diubah, atau manual lewat tab Actions.
+# Menerima weights/best.pt atau weights/main_yolo11s_best.pt.
+# Berjalan otomatis setiap kali bobot atau file ini diubah, atau manual lewat tab Actions.
 name: Export ONNX ke Release
 
 on:
   push:
-    paths: ["weights/best.pt"]
+    paths: ["weights/*.pt", ".github/workflows/export-onnx.yml"]
   workflow_dispatch:
 
 permissions:
@@ -18,7 +19,10 @@ jobs:
 
       - name: Cek bobot
         run: |
-          test -f weights/best.pt || { echo "weights/best.pt belum diunggah"; exit 1; }
+          if [ ! -f weights/best.pt ] && [ -f weights/main_yolo11s_best.pt ]; then
+            cp weights/main_yolo11s_best.pt weights/best.pt
+          fi
+          test -f weights/best.pt || { echo "Bobot YOLO11s belum diunggah ke folder weights/"; exit 1; }
           ls -lh weights/
 
       - uses: actions/setup-python@v5
