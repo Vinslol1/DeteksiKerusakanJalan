@@ -1,0 +1,17 @@
+{
+  "date_utc": "2026-11-29T10:13:33.474858+00:00",
+  "platform": "Linux-6.6.159+-x86_64-with-glibc2.39",
+  "python": "3.13.18",
+  "numpy": "2.4.6",
+  "pandas": "2.2.3",
+  "pillow": "11.3.0",
+  "countries": [
+    "India",
+    "China_MotorBike"
+  ],
+  "seed": 42,
+  "block": 50,
+  "val": 0.15,
+  "test": 0.15,
+  "source": "FigShare 21431547 file 38030910 (RDD2022_released_through_CRDDC2022.zip)"
+}

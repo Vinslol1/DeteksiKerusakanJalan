@@ -1,0 +1,67 @@
+# Mengubah weights/best.pt (YOLO11s) menjadi best.onnx lalu menaruhnya di GitHub Release v1.0.
+# Berjalan otomatis setiap kali weights/best.pt diunggah/diubah, atau manual lewat tab Actions.
+name: Export ONNX ke Release
+
+on:
+  push:
+    paths: ["weights/best.pt"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  export:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Cek bobot
+        run: |
+          test -f weights/best.pt || { echo "weights/best.pt belum diunggah"; exit 1; }
+          ls -lh weights/
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Instal Ultralytics (PyTorch CPU)
+        run: |
+          pip install torch torchvision --index-url https://download.pytorch.org/whl/cpu
+          pip install ultralytics onnx onnxslim onnxruntime pillow numpy
+
+      - name: Export best.pt -> best.onnx (640 px, opset 12)
+        run: |
+          yolo export model=weights/best.pt format=onnx imgsz=640 opset=12 simplify=True dynamic=False
+          ls -lh weights/
+
+      - name: Cek hasil ONNX sama dengan Ultralytics
+        run: |
+          python - <<'PY'
+          import glob, json
+          from PIL import Image
+          from ultralytics import YOLO
+          from detector import Detector
+          cfg = json.load(open("demo_config.json"))
+          det = Detector("weights/best.onnx")
+          ref = YOLO("weights/best.pt")
+          for f in sorted(glob.glob("examples/*.jpg")):
+              im = Image.open(f).convert("RGB")
+              d, ms = det(im, conf=cfg["conf_threshold"], iou=cfg["iou_nms"])
+              r = ref.predict(im, conf=cfg["conf_threshold"], iou=cfg["iou_nms"], verbose=False)[0]
+              a = sorted(x["name"] for x in d); b = sorted(r.names[int(c)] for c in r.boxes.cls)
+              print(f, "| onnx:", a, f"{ms:.0f} ms", "| pytorch:", b)
+          PY
+
+      - name: Unggah ke Release v1.0
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if gh release view v1.0 >/dev/null 2>&1; then
+            gh release upload v1.0 weights/best.onnx --clobber
+          else
+            gh release create v1.0 weights/best.onnx \
+              --title "Model YOLO11s (ONNX) v1.0" \
+              --notes "Bobot YOLO11s hasil training 50 epoch (main_yolo11s), diekspor ke ONNX 640 px untuk demo Streamlit. Test set internal: mAP@0.5 0,676; mAP@0.5:0.95 0,384; F1 0,629 (ambang 0,32 dari validation)."
+          fi
+          echo "URL model: https://github.com/${GITHUB_REPOSITORY}/releases/download/v1.0/best.onnx"

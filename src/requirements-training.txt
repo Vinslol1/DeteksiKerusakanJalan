@@ -1,0 +1,12 @@
+# Versi yang dipakai saat eksperimen (Colab, Nov 2026)
+ultralytics==8.4.222
+torch==2.14.1
+numpy
+pandas
+pillow
+matplotlib
+pyyaml
+# untuk export ONNX dan demo
+onnx
+onnxruntime
+streamlit

@@ -1,0 +1,9 @@
+{
+  "model_name": "YOLO11s",
+  "weights": "best.onnx",
+  "model_url": "https://github.com/Vinslol1/DeteksiKerusakanJalan/releases/download/v1.0/best.onnx",
+  "conf_threshold": 0.32,
+  "iou_nms": 0.7,
+  "imgsz": 640,
+  "version": "main_yolo11s best.pt (50 epoch), ambang dari validation"
+}

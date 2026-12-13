@@ -1,0 +1,38 @@
+{
+  "split": "val",
+  "weights": "/content/drive/MyDrive/CV_RoadDamage/05_Hasil_Eksperimen/runs/baseline_yolov8n/weights/best.pt",
+  "mAP50": 0.5074978397726845,
+  "mAP50_95": 0.24373933578499657,
+  "per_class": {
+    "D00": {
+      "AP50": 0.5154924112970379,
+      "AP50_95": 0.2933282022870721
+    },
+    "D10": {
+      "AP50": 0.5766795488781886,
+      "AP50_95": 0.2748191313363765
+    },
+    "D20": {
+      "AP50": 0.570478718559012,
+      "AP50_95": 0.27130814551597293
+    },
+    "D40": {
+      "AP50": 0.36734068035649947,
+      "AP50_95": 0.1355018640005648
+    }
+  },
+  "training_status": {
+    "stopped_manually": true,
+    "epochs_completed": 33,
+    "epochs_planned": 100,
+    "best_epoch_by_val_fitness": 32,
+    "finalized_utc": "2026-11-30T03:10:01.831371+00:00"
+  },
+  "params": 3138732,
+  "speed_ms_per_img": {
+    "preprocess": 1.554156650378915,
+    "inference": 4.16008724262853,
+    "loss": 0.0008458357203322113,
+    "postprocess": 1.9393013555179541
+  }
+}

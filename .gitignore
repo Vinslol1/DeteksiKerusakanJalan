@@ -1,0 +1,9 @@
+__pycache__/
+*.pyc
+.venv/
+best.onnx
+weights/*.onnx
+runs/
+rdd_yolo/
+*.zip
+.DS_Store

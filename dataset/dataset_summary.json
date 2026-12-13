@@ -1,0 +1,108 @@
+{
+  "countries": [
+    "India",
+    "China_MotorBike"
+  ],
+  "seed": 42,
+  "block": 50,
+  "ratios": {
+    "val": 0.15,
+    "test": 0.15
+  },
+  "per_split_country": {
+    "test/China_MotorBike": {
+      "images": 238,
+      "background_images": 2,
+      "D00": 307,
+      "D10": 149,
+      "D40": 36,
+      "D20": 79
+    },
+    "test/India": {
+      "images": 942,
+      "background_images": 581,
+      "D40": 367,
+      "D00": 163,
+      "D20": 200,
+      "D10": 13
+    },
+    "train/China_MotorBike": {
+      "images": 1377,
+      "background_images": 30,
+      "D20": 433,
+      "D00": 1838,
+      "D40": 147,
+      "D10": 769
+    },
+    "train/India": {
+      "images": 5306,
+      "background_images": 3078,
+      "D00": 1094,
+      "D40": 2198,
+      "D20": 1419,
+      "D10": 43
+    },
+    "val/China_MotorBike": {
+      "images": 231,
+      "background_images": 10,
+      "D00": 315,
+      "D10": 133,
+      "D40": 35,
+      "D20": 78
+    },
+    "val/India": {
+      "images": 956,
+      "background_images": 553,
+      "D20": 254,
+      "D40": 369,
+      "D00": 188,
+      "D10": 9
+    }
+  },
+  "totals": {
+    "train": {
+      "images": 6683,
+      "background_images": 3108,
+      "D00": 2932,
+      "D40": 2345,
+      "D20": 1852,
+      "D10": 812
+    },
+    "val": {
+      "images": 1187,
+      "background_images": 563,
+      "D20": 332,
+      "D40": 404,
+      "D00": 503,
+      "D10": 142
+    },
+    "test": {
+      "images": 1180,
+      "background_images": 583,
+      "D40": 403,
+      "D00": 470,
+      "D20": 279,
+      "D10": 162
+    }
+  },
+  "quality": {
+    "size_mismatch": 0,
+    "no_bndbox": 0,
+    "bad_coords": 0,
+    "clipped": 0,
+    "degenerate": 0,
+    "dropped_labels": {
+      "D44": 1062,
+      "D01": 179,
+      "D11": 45,
+      "D50": 28,
+      "D43": 57,
+      "D0w0": 1,
+      "Repair": 277
+    },
+    "missing_xml": 0,
+    "missing_img": 0
+  },
+  "near_duplicates_cross_split": 3552,
+  "near_duplicates_dropped": true
+}

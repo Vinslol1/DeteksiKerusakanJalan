@@ -1,0 +1,37 @@
+{
+  "split": "val",
+  "weights": "/content/drive/MyDrive/CV_RoadDamage/05_Hasil_Eksperimen/runs/main_yolo11s/weights/best.pt",
+  "mAP50": 0.6727004904630783,
+  "mAP50_95": 0.37878745846597617,
+  "per_class": {
+    "D00": {
+      "AP50": 0.6968012376915983,
+      "AP50_95": 0.42020772561592407
+    },
+    "D10": {
+      "AP50": 0.7537731647755785,
+      "AP50_95": 0.4550688322204823
+    },
+    "D20": {
+      "AP50": 0.7513206541615864,
+      "AP50_95": 0.4197133624566085
+    },
+    "D40": {
+      "AP50": 0.4889069052235498,
+      "AP50_95": 0.22015991357088976
+    }
+  },
+  "training_status": {
+    "stopped_manually": false,
+    "epochs_completed": 50,
+    "epochs_planned": 50,
+    "best_epoch_by_val_fitness": 50
+  },
+  "params": 9429340,
+  "speed_ms_per_img": {
+    "preprocess": 1.1000402409454435,
+    "inference": 11.18594425357781,
+    "loss": 0.0007757641114129517,
+    "postprocess": 1.180977069081791
+  }
+}

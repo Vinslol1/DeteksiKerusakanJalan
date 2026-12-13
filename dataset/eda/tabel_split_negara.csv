@@ -1,0 +1,7 @@
+split,country,images,background,D00,D10,D20,D40
+train,China_MotorBike,1377,30,1838,769,433,147
+train,India,5306,3078,1094,43,1419,2198
+val,China_MotorBike,231,10,315,133,78,35
+val,India,956,553,188,9,254,369
+test,China_MotorBike,238,2,307,149,79,36
+test,India,942,581,163,13,200,367
